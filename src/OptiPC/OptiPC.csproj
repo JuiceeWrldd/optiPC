@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace>OptiPC</RootNamespace>
+
+    <!-- Metadatos visibles en Propiedades > Detalles del .exe -->
+    <AssemblyName>OptiPC</AssemblyName>
+    <Product>OptiPC</Product>
+    <Company>JuiceeWrldd</Company>
+    <Description>Optimizador de Windows personal, 100 % local.</Description>
+    <Version>0.1.0</Version>
+
+    <!-- Sin single-file, sin recorte, sin ofuscación: un .exe "aburrido" -->
+    <PublishSingleFile>false</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+
+  <!-- Sin PackageReference: solo lo que trae .NET -->
+
+</Project>

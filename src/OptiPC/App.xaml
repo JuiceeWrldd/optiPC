@@ -1,0 +1,12 @@
+<Application x:Class="OptiPC.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="Fondo" Color="#1E1F22"/>
+        <SolidColorBrush x:Key="Tarjeta" Color="#2B2D31"/>
+        <SolidColorBrush x:Key="Texto" Color="#F2F3F5"/>
+        <SolidColorBrush x:Key="TextoSuave" Color="#B5BAC1"/>
+        <SolidColorBrush x:Key="Acento" Color="#3B82F6"/>
+    </Application.Resources>
+</Application>

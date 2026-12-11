@@ -1,0 +1,81 @@
+<Window x:Class="OptiPC.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OptiPC" Width="820" Height="720" MinWidth="640" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Fondo}" Foreground="{StaticResource Texto}"
+        FontFamily="Segoe UI" FontSize="14">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="16,6"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+            <Setter Property="MinWidth" Value="100"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Margin="20">
+
+        <!-- Encabezado y resumen del equipo -->
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="OptiPC" FontSize="26" FontWeight="SemiBold"/>
+            <TextBlock Text="Etapa 1 · solo ajustes Seguros de tu usuario · 100 % local"
+                       Foreground="{StaticResource TextoSuave}" Margin="0,2,0,14"/>
+
+            <Border Background="{StaticResource Tarjeta}" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Tu equipo" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="HwText" TextWrapping="Wrap" LineHeight="22"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Ajustes" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        </StackPanel>
+
+        <!-- Pie: dónde están el log y el respaldo -->
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <TextBlock Text="Registro de acciones y respaldo de valores originales:"
+                       Foreground="{StaticResource TextoSuave}" FontSize="12"/>
+            <TextBox x:Name="PathsText" IsReadOnly="True" BorderThickness="0" FontSize="12"
+                     Background="Transparent" Foreground="{StaticResource TextoSuave}"/>
+        </StackPanel>
+
+        <!-- Lista de ajustes -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="TweakList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{StaticResource Tarjeta}" CornerRadius="8" Padding="16" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <Border Background="{Binding RiskBrush}" CornerRadius="4" Padding="8,2" Margin="0,0,8,0">
+                                            <TextBlock Text="{Binding RiskText}" FontSize="12" FontWeight="SemiBold" Foreground="White"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding Category}" FontSize="12" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource TextoSuave}"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    <TextBlock Text="{Binding Downside}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                               Foreground="{StaticResource TextoSuave}"/>
+                                    <TextBlock Text="{Binding StatusText}" Margin="0,8,0,0" FontStyle="Italic"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="Aplicar" Click="Apply_Click" IsEnabled="{Binding CanApply}"/>
+                                    <Button Content="Deshacer" Click="Undo_Click" IsEnabled="{Binding CanUndo}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
